@@ -18,7 +18,7 @@ runs:
     - name: Deploy
       shell: bash
       run: |
-        curl -X 'POST' \
+        curl --fail-with-body -X 'POST' \
         'https://${{ inputs.app-host }}/api/application.deploy' \
         -H 'accept: application/json' \
         -H 'x-api-key: ${{ inputs.api-key }}' \
